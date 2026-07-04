@@ -1,0 +1,224 @@
+{
+    "huodong":{
+        "next":[
+            "findhuodong",
+            "[JumpBack]StartGame"
+        ]
+    },
+    "findhuodong":{
+        "recognition":"OCR",
+        "desc":"点活动入口",
+        "expected" : "活动",
+        "roi" : [520,618,146,102],
+        "action":"click",
+        "post_delay":3000,
+        "next":[
+            "findhuodong",
+            "findredpoint"
+        ]
+    },
+    "findredpoint":{
+        "desc":"找点",
+        "next":[
+            "hongdian",
+            "swipedowm"
+        ]
+    },
+    "swipedowm":{
+        "action":"Swipe",
+        "desc":"下滑",
+        "begin" : [294,448,1,1],
+        "end" : [295,280,1,1],
+        "post_delay":1500,
+        "next":[
+            "swipeindowm",
+            "findredpoint",
+            "swipedowm"
+        ]
+    },
+    "swipeindowm":{
+        "recognition":"OCR",
+        "expected" : "登录",
+        "roi" : [210,517,71,30],
+        "action":"DoNothing",
+        "next":[
+            "hongdian",
+            "StartGame"
+        ]
+    },
+    "hongdian":{
+        "recognition": "TemplateMatch",
+        "template":"Passport/ExclamationMark.png",
+        "green_mask":true,
+        "roi" : [319,180,33,363],
+        "threshold":0.40,
+        "action": "Click",
+        "post_delay": 3000,
+        "next":[
+            "getpick",
+            "shipingbi",
+            "binggo",
+            "pingtu",
+            "clothing",
+            "touzi"
+        ],
+        "on_error": [
+            "swipedowm"
+        ]
+    },
+    "qita2":{
+        "action":"click",
+        "target": [65,371],
+        "post_delay":3000,
+        "next":[
+            "findredpoint"
+        ]
+    },
+    "qita":{
+        "pre_delay":1500,
+        "recognition":"OCR",
+        "expected":"点击画面即可返回",
+        "roi" : [563,638,141,48],
+        "action":"Click",
+        "next":[
+            "qita",
+            "findredpoint"
+        ],
+        "post_delay":1500
+    },
+    "getpick":{
+        "recognition":"OCR",
+        "expected" : "活动任务",
+        "roi" : [331,414,246,141],
+        "action":"DoNothing",
+        "next":[
+            "getpickup"
+        ]
+    },
+    "getpickup":{
+        "recognition":"OCR",
+        "expected" : "全部领取",
+        "roi" : [896,452,185,126],
+        "action":"click",
+        "next":[
+            "qita",
+            "findredpoint"
+        ]
+    },
+    "shipingbi":{
+        "recognition":"OCR",
+        "expected" : "装饰币",
+        "roi" : [329,416,214,140],
+        "action":"DoNothing",
+        "next":[
+            "getshipingbi"
+        ]
+    },
+    "getshipingbi":{
+        "recognition":"OCR",
+        "expected" : "全部领取",
+        "roi" : [896,452,185,126],
+        "action":"click",
+        "next":[
+            "qita",
+            "findredpoint"
+        ]
+    },
+    "binggo":{
+        "recognition":"OCR",
+        "expected" : "宾果板通关奖励|宾果",
+        "roi" : [330,321,242,211],
+        "action":"DoNothing",
+        "next":[
+            "getbinggo"
+        ]
+    },
+    "getbinggo":{
+        "recognition":"OCR",
+        "expected" : "全部解锁",
+        "roi" : [503,441,189,146],
+        "action":"click",
+        "next":[
+            "qita",
+            "findredpoint"
+        ]
+    },
+    "zhuli":{
+        "recognition":"OCR",
+        "expected" : "助力任务|助力",
+        "roi" : [329,407,250,165],
+        "action":"DoNothing",
+        "next":[
+            "getzhuli"
+        ]
+    },
+    "getzhuli":{
+        "recognition":"OCR",
+        "expected" : "全部领取",
+        "roi" : [896,452,185,126],
+        "action":"click",
+        "next":[
+            "qita",
+            "findredpoint"
+        ]
+    },
+    "pingtu":{
+        "recognition":"OCR",
+        "expected" : "拼图活动",
+        "roi" : [332,258,212,136],
+        "action":"DoNothing",
+        "next":[
+            "getpingtu"
+        ]
+    },
+    "getpingtu":{
+        "recognition":"OCR",
+        "expected" : "全部解锁",
+        "roi" : [895,438,196,130],
+        "action":"click",
+        "next":[
+            "qita",
+            "findredpoint"
+        ]
+    },
+    "clothing":{
+        "recognition":"OCR",
+        "expected" : "强化服装",
+        "roi" : [592,176,224,151],
+        "action":"DoNothing",
+        "next":[
+            "getclothing"
+        ]
+    },
+    "getclothing":{
+        "recognition":"TemplateMatch",
+        "template":"huodong/fuzhuang.png",
+        "threshold":0.60,
+        "roi" : [1005,299,51,242],
+        "action":"click",
+        "next":[
+            "getclothing",
+            "qita",
+            "findredpoint"
+        ]
+    },
+    "touzi":{
+        "recognition":"OCR",
+        "excepted":"骰子",
+        "roi":[889,498,72,32],
+        "action":"DoNothing",
+        "next":[
+            "autotouzi"
+        ]
+    },
+    "autotouzi":{
+        "recognition":"OCR",
+        "excepted":"自动进行",
+        "roi":[989,465,76,38],
+        "action":"click",
+        "post_delay":8000,
+        "next":[
+            "findredpoint"
+        ]
+    }
+}

@@ -1,0 +1,177 @@
+{
+    "StartSquare":{
+        "next":[
+            "EnterGacha",
+            "GetDaily2",
+            "GetSquare",
+            "EnterGacha2",
+            "[JumpBack]StartGame"
+        ]
+    },
+    "EnterGacha":{
+        "desc":"点击卡带",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "Square/EnterGacha.png",
+                "threshold": 0.40,
+                "roi":[540,640,60,60]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "pre_delay":1000,
+        "next":[
+            "EnterSquare"
+        ]
+    },
+    "EnterSquare":{
+        "desc":"点击广场卡带",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "Square/TheSquare.png",
+                "threshold": 0.70,
+                "roi":[760,600,110,100]
+            }
+        },
+        "action":{
+            "type":"click",
+            "param":{
+                "target":[820,648]
+            }
+        },
+        "pre_delay":1000,
+        "next":[
+            "EnterSquare",
+            "GetDaily2",
+            "GetSquare",
+            "MoveSquare"
+        ]
+    },
+    "EnterGacha2":{
+        "desc":"在主界面点击",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "StartGame/Shadow.png",
+                "threshold": 0.60,
+                "roi":[500,50,300,460]
+            }
+        },
+        "action":{
+            "type":"click",
+            "param":{
+                "target":[1130,645]
+            }
+        },
+        "next":[
+            "EnterSquare2",
+            "EnterSquareMove"
+        ]
+    },
+
+    "EnterSquareMove":{
+        "max_hit":2,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    960,
+                    460
+                ],
+                "end": [
+                    500,
+                    460
+                ],
+                "end_hold": 1000
+            }
+        },
+        "next":[
+            "EnterSquare2",
+            "EnterSquareMove"
+
+        ]
+    },
+    "EnterSquare2":{
+        "desc":"二号点击广场卡带",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "Square/TheSquare2.png",
+                "threshold": 0.50,
+                "roi":[1000,300,280,255]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "post_delay":2500,
+        "next":[
+            "GetDaily2",
+            "GetSquare",
+            "MoveSquare"
+        ]
+    },
+
+    "GetDaily2":{
+        "desc":"获取日常收菜",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "PVP/GetDaily.png",
+                "threshold": 0.50,
+                "roi":[900,555,85,85]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "next":[
+            "GetDaily2",
+            "GetSquare",
+            "StartGame"
+        ]
+    },
+
+    "GetSquare":{
+        "desc":"应该是另一个收菜",
+        "recognition": {
+            
+            "type": "TemplateMatch",
+            "param": {
+                "template": ["Square/Get.png","Square/广场获取.png"],
+                "threshold": 0.50,
+                "roi":[908,484,113,220]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "post_delay":1000,
+        "next":[
+            "GetSquare",
+            "GetDaily2",
+            "StartGame"
+        ]
+    },
+    "MoveSquare":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "每日奖励",
+                "threshold": 0.70,
+                "roi":[1030,150,150,100]
+            }
+        },
+        "action": {
+            "type": "click"
+        },
+        "post_delay":2500,
+        "next":[
+            "GetSquare",
+            "MoveSquare"
+        ]
+    }
+}

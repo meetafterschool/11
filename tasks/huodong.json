@@ -1,0 +1,15 @@
+{
+    "task": [
+        {
+            "name": "活动",
+            "label": "活动奖励",
+            "entry": "huodong",
+            "description": "领取活动奖励",
+            "controller": [
+                "Win32",
+                "Win32-Window",
+                "Win32-Front"
+            ]
+        }
+    ]
+}

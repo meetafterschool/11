@@ -1,0 +1,129 @@
+{
+    "StartOperate":{
+        "next":[
+            "EnterOperating",
+            "[JumpBack]StartGame"
+        ]
+    },
+    "EnterOperating": {
+        "pre_delay":0,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "经营管理",
+                "threshold": 0.60,
+                "roi":[75,192,70,20]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param":{
+                "target":[110,171]
+            }
+        },
+        "post_delay":3000,
+        "next": [
+            "GetWithOneClick",
+            "EnterOperating"
+        ]
+    },
+    "GetWithOneClick":{
+        "pre_delay":0,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "一键获得",
+                "threshold": 0.50,
+                "roi":[640,475,172,132]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":2000,
+        "next": [
+            "EnterRestaurant",
+            "OperateClick"
+        ]
+    },
+    "OperateClick":{
+        "action": {
+            "type": "Click",
+            "param":{
+                "target":[640,700]
+            }
+        },
+        "post_delay":2000,
+        "next":[
+            "EnterRestaurant"
+        ]
+    },
+    "EnterRestaurant":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "立刻前往",
+                
+                "roi":[736,187,88,30]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":4000,
+        "next": [
+            "EnterRestaurant",
+            "uprestaurant",
+            "FrequentCaller"
+        ]
+    },
+    "uprestaurant":{
+        "recognition":"OCR",
+        "excepted":"下一阶段",
+        "roi":[758,639,98,47],
+        "action":"click",
+        "next":[
+            "uprestaurant",
+            "clickup",
+            "FrequentCaller"
+        ]
+    },
+    "clickup":{
+        "recognition":"OCR",
+        "excepted":"升级",
+        "roi":[763,646,67,34],
+        "action":"click",
+        "next":[
+            "clickandout",
+            "FrequentCaller"
+        ]
+    },
+    "clickandout":{
+        "recognition":"OCR",
+        "excepted":"点击",
+        "roi":[575,527,157,59],
+        "action":"click",
+        "next":[
+            "uprestaurant",
+            "FrequentCaller"
+        ]
+    },
+    "FrequentCaller":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "常客",
+                "threshold": 0.80,
+                "roi":[136,154,89,76]
+            }
+        },
+        "action": {
+            "type": "Click"
+            
+        },
+        "post_delay":2000,
+        "next": [
+            
+        ]
+    }
+}

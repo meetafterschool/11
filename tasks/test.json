@@ -1,0 +1,11 @@
+{
+    "task": [
+        {
+            "name": "测试用",
+            "label": "测试用",
+            "entry": "ChallengeBattle",
+            "description": ""
+        }
+    ],
+    "option": {}
+}

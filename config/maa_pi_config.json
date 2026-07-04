@@ -1,0 +1,9 @@
+{
+    "resource": "官服",
+    "__locale": "zh_cn",
+    "controller": "Win32",
+    "win32": {
+        "hwnd": "3672822"
+    },
+    "task": []
+}

@@ -1,0 +1,13 @@
+{
+    "task": [
+        {
+            "name": "zhandou",
+            "label": "活动的战斗",
+            "entry": "guanqia",
+            "description": "打活动里的战斗关卡优先通关最高难度，记得选择打普通还是挑战",
+            "option":[
+                
+            ]
+        }
+    ]
+}

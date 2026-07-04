@@ -1,0 +1,437 @@
+{
+    "StartHunt":{
+        "next":[
+            "EnterHunt",
+            "DailyHunting",
+            "[JumpBack]leavesquare",
+            "[JumpBack]StartGame"
+        ]
+    },
+    "EnterHunt":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "快速狩猎",
+                "roi":[
+                    1140,
+                    190,
+                    65,
+                    25
+                ],
+                "threshold": 0.50
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param":{
+                "target":[1172,171]
+            }
+        },
+        "post_delay":1500,
+        "next":[
+            "EnterHunt",
+            "DailyHunting"
+        ]
+    },
+    "DailyHunting":{
+        "recognition":"OCR",
+        "expected":"金币",
+        "roi":[102,180,30,22],
+        "next":[
+            "mutou",
+            "DailyHunting"
+        ]
+    },
+    "mutou":{
+        "recognition":{
+            "type":"OCR",
+            "param":{
+                "expected":"9.守山人休息处",
+                "threshold":0.60
+            }
+        },
+        "action":{
+            "type":"Click",
+            "param":{
+                "target_offset":[30,-30,0,0]
+            }
+        },
+        "next":[
+            "FastHunt1",
+            "mutou"
+        ]
+    },
+    "pige":{
+        "recognition":"OCR",
+        "expected" : "10.伯爵家宝库",
+        "threshold":0.60,
+        "roi" : [281,267,186,123],
+        "action":"Click",
+        "next":[
+            "FastHunt1",
+            "pige"
+        ]
+    },
+    "buliao":{
+        "recognition":"OCR",
+        "expected" : "6.封印指定室",
+        "threshold":0.60,
+        "roi" : [862,216,175,119],
+        "action":"Click",
+        "next":[
+            "FastHunt1",
+            "buliao"
+        ]
+    },
+    "kuangwu":{
+        "action":"Swipe",
+        "dec":"矿物的滑动",
+        "begin" : [399,390,1,1],
+        "end" : [833,394,1,1],
+        "next":[
+            "kuangwu2"
+            ]
+    },
+    "kuangwu2":{
+        "recognition":"OCR",
+        "expected" : "7.蜥蜴人祭坛|7|祭坛|人",
+        "threshold":0.60,
+        "roi" : [215,300,174,118],
+        "action":"Click",
+        "next":[
+            "FastHunt1",
+            "kuangwu"
+        ]
+    },
+    "nitan":{
+        "action":"Swipe",
+        "dec":"泥潭的滑动",
+        "begin" : [399,390,1,1],
+        "end" : [833,394,1,1],
+        "next":[
+            "nitan2"
+            ]
+    },
+    "nitan2":{
+        "recognition":"OCR",
+        "expected" : "8.角斗士斗兽场|8|角斗士|斗兽场|斗",
+        "threshold":0.60,
+        "roi" : [163,421,183,120],
+        "action":"Click",
+        "next":[
+            "FastHunt1",
+            "nitan"
+        ]
+    },
+    "jinbi":{
+        "recognition":{
+            "type":"TemplateMatch",
+            "param":{
+                "template":"Hunt/Up.png",
+                "roi":[90,140,25,25],
+                "threshold":0.50
+            }
+        },
+        "action":{
+            "type":"Click",
+            "param":{
+                "target":[116,167]
+            }
+        },
+        "next":[
+            "GetGold"
+        ]
+    },
+    "GetGold":{
+        "recognition":{
+            "type":"TemplateMatch",
+            "param":{
+                "template":"Hunt/Gold.png",
+                "roi":[455,300,80,80],
+                "threshold":0.50
+            }
+        },
+        "action":{
+            "type":"DoNothing"
+        },
+        "next":[
+            "FastHunt1"
+        ]
+    },
+    "shilaimu":{
+        "recognition":{
+            "type":"OCR",
+            "param":{
+                "expected" : "史莱姆|史",
+                "roi" : [41,189,153,126],
+                "threshold":0.50
+            }
+        },
+        "action":{
+            "type":"Click",
+            "param":{
+                "target":[114,230]
+            }
+        },
+        "next":[
+            "GetSlime"
+        ]
+    },
+    "GetSlime":{
+        "recognition":{
+            "type":"TemplateMatch",
+            "param":{
+                "template":"Hunt/Slime.png",
+                "roi":[590,290,85,85],
+                "threshold":0.50
+            }
+        },
+        "action":{
+            "type":"DoNothing"
+        },
+        "next":[
+            "FastHunt1"
+        ]
+    },
+    
+    "FastHunt1":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "快速狩猎",
+                "roi":[1065,645,95,35],
+                "threshold": 0.50
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":["maxmifan",
+            "MainHunt1",
+            "FastHunt1"
+        ]
+    },
+    "maxmifan":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "MAX",
+                "threshold": 0.60,
+                "roi":[742,315,73,47]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "next":[
+            "MainHunt1"
+        ]
+    },
+    "MainHunt1":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "狩猎",
+                "threshold": 0.60,
+                "roi":[581,473,163,134]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "next":[
+            "HuntClick1"
+        ]
+    },
+    "HuntClick1":{
+        "pre_delay":1500,
+        "action":{
+            "type":"Click",
+            "param":{
+                "target":[116,494]
+            }
+        },
+        "next":[
+            "GetRock",
+            "HuntClick1"
+        ],
+        "post_delay":1000
+    },
+    
+    
+    "GetRock":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "圣石洞穴",
+                "roi":[80,300,70,30],
+                "threshold": 0.50
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":[
+            "WaterRock",
+            "GetRock"
+        ]
+    },
+
+    "FireRock":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "火之洞穴",
+                "roi":[155,83,75,28],
+                "threshold": 0.40
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":[
+            "FastHunt3",
+            "FireRock"
+        ]
+    },
+    "WaterRock":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "水之洞穴",
+                "roi":[155,131,75,28],
+                "threshold": 0.40
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":[
+            "FastHunt3",
+            "WaterRock"
+        ]
+    },
+    "WindRock":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "风之洞穴",
+                "roi":[155,180,75,25],
+                "threshold": 0.40
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":[
+            "FastHunt3",
+            "WindRock"
+        ]
+    },
+    "LightRock":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "光之洞穴",
+                "roi":[155,230,75,28],
+                "threshold": 0.40
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":[
+            "FastHunt3",
+            "LightRock"
+        ]
+    },
+    "DarkRock":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "暗之洞穴",
+                "roi":[155,275,75,28],
+                "threshold": 0.40
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":[
+            "FastHunt3",
+            "DarkRock"
+        ]
+    },
+
+    "FastHunt3":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "快速狩猎",
+                "roi":[1065,645,95,35],
+                "threshold": 0.50
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay":1500,
+        "next":[
+            "SetMax3",
+            "FastHunt3"
+        ]
+    },
+    "SetMax3":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "MAX",
+                "threshold": 0.60,
+                "roi":[742,315,73,47]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "post_delay":1500,
+        "next":[
+            "MainHunt3"
+        ]
+    },
+    "MainHunt3":{
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "狩猎",
+                "threshold": 0.60,
+                "roi":[633,504,163,74]
+            }
+        },
+        "action":{
+            "type":"click"
+        },
+        "post_delay":1000,
+        "next":[
+            "HuntClick3"
+        ]
+    },
+    "HuntClick3":{
+        "action":{
+            "type":"Click",
+            "param":{
+                "target":[116,494]
+            }
+        },
+        "next":[
+            "StartGame"
+        ]
+    }
+    
+}

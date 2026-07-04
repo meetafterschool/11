@@ -1,0 +1,16 @@
+{
+    "dailyact":{
+        "next":[
+            "finddailyact",
+            "[JumpBack]StartGame"
+        ]
+    },
+    "finddailyact":{
+        "recognition":"OCR",
+        "roi" : [70,657,71,41],
+        "expected":"抽抽乐",
+        "action":"click",
+        "target":[1074,495,25,25]
+        
+    }
+}
